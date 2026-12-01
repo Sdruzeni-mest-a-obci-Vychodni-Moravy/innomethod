@@ -126,7 +126,7 @@ a { color: inherit; }
   align-items: center;
   flex-shrink: 0;
 }
-.nav-logo-interreg img { display: block; height: 46px; width: auto; }
+.nav-logo-interreg img { display: block; height: 42px; width: auto; }
 
 /* With the extra menu items the Interreg logo makes room first, then the menu folds into the burger. */
 @media (max-width: 1360px) {
