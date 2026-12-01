@@ -709,6 +709,8 @@
     'Listy k trasám (PDF)': 'Listy k trasám (PDF)',
     'Připravujeme': 'Pripravujeme',
     'Město na vlnách': 'Mesto na vlnách',
+    'Skupina dětí s lektory u stanoviště na okraji lesa': 'Skupina detí s lektormi pri stanovišti na okraji lesa',
+    'Děti s tabletem u figuríny roháče obecného s QR kódem': 'Deti s tabletom pri figuríne roháča obyčajného s QR kódom',
     'Louka nad obcí s figurínami zvířat a stany projektu': 'Lúka nad obcou s figurínami zvierat a stanmi projektu',
     'Obrazovka s leteckým snímkem v dřevěném altánu s výhledem do krajiny': 'Obrazovka s leteckou snímkou v drevenom altánku s výhľadom do krajiny',
     'Děti zezadu u stánku s maskotem Karpíkem': 'Deti zozadu pri stánku s maskotom Karpíkom',
