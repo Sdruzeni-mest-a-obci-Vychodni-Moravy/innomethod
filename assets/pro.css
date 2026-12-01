@@ -233,6 +233,8 @@ a.set-cover:hover img { transform: scale(1.03); }
 .ev-photos a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 .ev-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.25s ease; }
 .ev-photos a:hover img { transform: scale(1.03); }
+.ev-link { margin: 14px 0 0; }
+.ev-link a { color: var(--dark-green); font-weight: 700; }
 .ev-sum { margin: 22px 0 6px; font-size: 1.05rem; }
 .ev-more { margin: 0; color: var(--text-muted); }
 .ev-more a { color: var(--dark-green); font-weight: 700; }
