@@ -709,6 +709,7 @@
     'Listy k trasám (PDF)': 'Listy k trasám (PDF)',
     'Připravujeme': 'Pripravujeme',
     'Město na vlnách': 'Mesto na vlnách',
+    'Přehrát video: Reportáž z konference': 'Prehrať video: Reportáž z konferencie',
     'Biodiverzita a péče o krajinu': 'Biodiverzita a starostlivosť o krajinu',
     'Starostové a starostky, veřejná správa a odborná veřejnost': 'Starostovia a starostky, verejná správa a odborná verejnosť',
     'Odborná konference o tom, jak chránit přírodní rozmanitost, zlepšovat vodní režim a vracet do krajiny potřebné prvky. Vystoupili odborníci z Agentury ochrany přírody a krajiny ČR, Státního pozemkového úřadu, Domu přírody Bílých Karpat a další. Souběžně probíhal interaktivní workshop s ukázkami výstupů projektu INNOMETHOD.': 'Odborná konferencia o tom, ako chrániť prírodnú rozmanitosť, zlepšovať vodný režim a vracať do krajiny potrebné prvky. Vystúpili odborníci z Agentúry ochrany prírody a krajiny ČR, Štátneho pozemkového úradu, Domu prírody Bielych Karpát a ďalší. Súbežne prebiehal interaktívny workshop s ukážkami výstupov projektu INNOMETHOD.',

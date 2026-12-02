@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pro obce – Bílé Karpaty</title>
 <meta name="description" content="Co projekt INNOMETHOD nabízí obcím: akce pro občany, pomoc s projekty v krajině a dotacemi, podklady a data o obci.">
-<link rel="stylesheet" href="assets/site.css?v=20261202a">
-<link rel="stylesheet" href="assets/pro.css?v=20261202a">
-<script src="assets/i18n.js?v=20261202a"></script>
+<link rel="stylesheet" href="assets/site.css?v=20261202b">
+<link rel="stylesheet" href="assets/pro.css?v=20261202c">
+<script src="assets/i18n.js?v=20261202b"></script>
 </head>
 <body>
 
@@ -290,11 +290,19 @@
   <script>
     document.querySelectorAll('button.yt').forEach(function (b) {
       b.addEventListener('click', function () {
-        var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
-        f.title = b.getAttribute('aria-label');
-        f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-        f.allowFullscreen = true;
+        var f;
+        if (b.dataset.mp4) {
+          f = document.createElement('video');
+          f.src = b.dataset.mp4; f.controls = true; f.autoplay = true; f.playsInline = true;
+          f.setAttribute('aria-label', b.getAttribute('aria-label'));
+        } else {
+          f = document.createElement('iframe');
+          f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+          f.title = b.getAttribute('aria-label');
+          f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+          f.allowFullscreen = true;
+        }
+        var li = b.closest('.ev-vid'); if (li) li.classList.add('playing');  /* a report video gets the whole width once it plays */
         b.replaceWith(f);
         f.focus();
       });
