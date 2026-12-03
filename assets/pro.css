@@ -249,8 +249,8 @@ body.lb-open { overflow: hidden; }
 .lb { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 64px 76px; background: rgba(22, 30, 20, 0.94); }
 .lb[hidden] { display: none; }
 .lb-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; max-height: 100%; }
-.lb-img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 170px); border-radius: 6px; }
-.lb-cap { max-width: 60em; color: #fff; font-size: 0.95rem; line-height: 1.45; text-align: center; }
+.lb-img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 128px); border-radius: 6px; }
+.lb-cap { display: none; }  /* no visible captions; the description stays in the photo alt text for screen readers */
 .lb-count { position: absolute; top: 22px; left: 22px; margin: 0; color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .lb-btn { position: absolute; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; cursor: pointer; transition: background-color 0.15s ease; }
 .lb-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
