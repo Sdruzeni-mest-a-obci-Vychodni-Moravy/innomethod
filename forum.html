@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odborné fórum – Bílé Karpaty</title>
+<meta name="description" content="Zeptejte se odborníků projektu INNOMETHOD na péči o louky, vodu, stromy nebo invazní druhy. Odpověď přijde e-mailem a zveřejní se na fóru.">
+<link rel="stylesheet" href="assets/site.css?v=20261202b">
+<link rel="stylesheet" href="assets/pro.css?v=20261203a">
+<script src="assets/i18n.js?v=20261214a"></script>
+<style>
+/* Odborné fórum – page-only styles on top of site.css / pro.css */
+.fo-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 48px); align-items: center; padding: 34px 0 10px; }
+.fo-hero h1 { color: var(--dark-green); font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.15; margin: 12px 0 10px; }
+.fo-hero .lead { font-size: 1.12rem; color: var(--text-muted); line-height: 1.6; margin: 0 0 10px; max-width: 34em; }
+.fo-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.fo-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: var(--radius-full); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; border: 2px solid transparent; }
+.fo-btn.y { background: var(--yellow); color: var(--dark-green-2); }
+.fo-btn.y:hover { background: var(--yellow-dark); }
+.fo-btn.o { background: transparent; color: var(--dark-green); border-color: var(--dark-green); }
+.fo-btn:focus-visible, .fo-chip:focus-visible, .fo-th:focus-visible, .fo-form :is(input, select, textarea):focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.fo-steps { list-style: none; counter-reset: s; margin: 0; padding: 22px 24px; display: grid; gap: 14px; background: var(--white); border: 1px solid var(--cream-border); border-radius: var(--radius-lg); }
+.fo-steps li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; line-height: 1.5; }
+.fo-steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 50%; background: var(--dark-green); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.fo-steps b { display: block; color: var(--dark-green-2); }
+.fo-steps span { color: var(--text-muted); font-size: 0.95rem; }
+.fo-note { margin: 18px 0 0; padding: 14px 18px; border-radius: var(--radius-md); background: var(--cream-soft); border: 1px solid var(--cream-border); }
+.fo-note.ok { border-color: var(--mid-green); }
+.fo-note.err { border-color: #b4553a; }
+.fo-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.fo-chip { min-height: 40px; padding: 0 14px; border-radius: var(--radius-full); border: 1px solid var(--cream-border); background: var(--white); color: inherit; font: inherit; font-size: 0.95rem; cursor: pointer; }
+.fo-chip[aria-pressed="true"] { background: var(--dark-green); border-color: var(--dark-green); color: #fff; }
+.fo-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
+.fo-list { display: grid; gap: 10px; }
+.fo-th { all: unset; box-sizing: border-box; display: block; cursor: pointer; padding: 14px 16px; border-radius: var(--radius-md); background: var(--white); border: 1px solid var(--cream-border); }
+.fo-th[aria-current="true"] { border-color: var(--dark-green); box-shadow: inset 4px 0 0 var(--dark-green); }
+.fo-th b { display: block; margin-bottom: 4px; }
+.fo-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.85rem; color: var(--text-muted); }
+.fo-st { font-weight: 700; color: #8a6d00; }
+.fo-st.ok { color: var(--dark-green); }
+.fo-detail { position: sticky; top: 90px; padding: 20px 22px; border-radius: var(--radius-lg); background: var(--white); border: 1px solid var(--cream-border); }
+.fo-who { font-size: 0.9rem; color: var(--text-muted); }
+.fo-who b { color: var(--dark-green-2); }
+.fo-q { margin: 6px 0 0; font-size: 1.1rem; line-height: 1.5; white-space: pre-line; }
+.fo-ans { margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-md); background: var(--cream-soft); border: 1px solid var(--cream-border); }
+.fo-ans p { margin: 6px 0 0; line-height: 1.6; white-space: pre-line; }
+.fo-stamp { display: inline-block; margin-left: 8px; padding: 0 10px; border: 2px solid var(--dark-green); border-radius: var(--radius-full); color: var(--dark-green); font-size: 0.8rem; font-weight: 700; transform: rotate(-2deg); white-space: nowrap; }
+.fo-empty { padding: 18px 20px; border-radius: var(--radius-md); background: var(--white); border: 1px dashed var(--cream-border); color: var(--text-muted); }
+.fo-form { display: grid; gap: 14px; max-width: 760px; }
+.fo-form label { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+.fo-form :is(input, select, textarea) { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--cream-border); background: var(--white); color: inherit; }
+.fo-form textarea { min-height: 140px; resize: vertical; }
+.fo-form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fo-form .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.fo-form .check input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
+.fo-form .hint { font-weight: 400; font-size: 0.85rem; color: var(--text-muted); }
+.fo-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fo-form button[disabled] { opacity: 0.55; cursor: not-allowed; }
+.fo-experts { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.fo-expert { padding: 14px 16px; border-radius: var(--radius-md); background: var(--white); border: 1px solid var(--cream-border); }
+.fo-expert b { display: block; color: var(--dark-green-2); }
+.fo-expert span { display: block; font-size: 0.9rem; color: var(--text-muted); }
+.fo-rules { columns: 2 300px; gap: 32px; padding-left: 1.2em; }
+.fo-rules li { margin-bottom: 0.6em; break-inside: avoid; line-height: 1.5; }
+@media (max-width: 860px) { .fo-hero, .fo-cols { grid-template-columns: 1fr; } .fo-detail { position: static; } }
+@media (max-width: 560px) { .fo-form .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="site-nav-inner">
+      <div class="nav-left">
+        <a class="site-logo" href="index.html">
+          <span class="logo-mark">
+            <img src="assets/icons/logo-innomethod.svg" alt="INNOMETHOD">
+          </span>
+          Bílé Karpaty
+        </a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <span class="nav-logo-interreg" title="Program Interreg Slovensko – Česko">
+          <img src="assets/logos/interreg-black.png" alt="Interreg Slovensko – Česko">
+        </span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Jazyk">
+        <button type="button" data-lang="cs" aria-pressed="true" lang="cs" title="Čeština">CZ</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" data-lang="sk" aria-pressed="false" lang="sk" title="Slovenčina">SK</button>
+      </div>
+      <button class="nav-toggle" aria-label="Otevřít menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <ul class="site-nav-links">
+        <li><a href="dobrodruzstvi.html">Dobrodružství</a></li>
+        <li><a href="hry.html">Hry</a></li>
+        <li><a href="quiz.html">Kvíz</a></li>
+        <li><a href="strategie.html">Strategie</a></li>
+        <li><a href="akce.html">Akce</a></li>
+        <li class="nav-sep" aria-hidden="true"></li>
+        <li><a href="pro-skoly.html">Pro školy</a></li>
+        <li><a href="pro-obce.html">Pro obce</a></li>
+        <li><a class="nav-cta" href="forum.html" aria-current="page">Fórum</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="fo-hero">
+      <div>
+        <span class="pill-badge">Odborné fórum</span>
+        <h1>Zeptejte se odborníka na krajinu Bílých Karpat</h1>
+        <p class="lead">Louky, voda, stromy, invazní druhy nebo projekty obce: vyberte si odborníka z projektu INNOMETHOD a položte mu otázku. Odpoví e-mailem a jeho odpověď se objeví tady na fóru.</p>
+        <p>Fórum je pro starosty, zastupitele, obecní úřady, školy, spolky i obyvatele.</p>
+        <div class="fo-acts"><a class="fo-btn y" href="#zeptat">Položit otázku</a><a class="fo-btn o" href="#vlakna">Projít odpovědi</a></div>
+      </div>
+      <ol class="fo-steps" aria-label="Jak to funguje">
+        <li><div><b>Napíšete otázku a vyberete odborníka</b><span>Potvrdíte ji odkazem, který vám přijde e-mailem.</span></div></li>
+        <li><div><b>Moderátor ji zkontroluje</b><span>Pak ji pošleme vybranému odborníkovi do e-mailu a zveřejníme na fóru.</span></div></li>
+        <li><div><b>Odborník odpoví e-mailem</b><span>Odpověď se sama objeví u otázky a vám přijde upozornění.</span></div></li>
+      </ol>
+    </section>
+    <div id="stav" role="status"></div>
+
+    <section class="pro-sec" id="vlakna" aria-labelledby="vlakna-h">
+      <h2 id="vlakna-h">Otázky a odpovědi</h2>
+      <div class="fo-chips" id="fo-chips" role="group" aria-label="Filtrovat podle tématu"></div>
+      <div class="fo-cols">
+        <div class="fo-list" id="fo-list"><p class="fo-empty">Načítám otázky…</p></div>
+        <div class="fo-detail" id="fo-detail" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section class="pro-sec" id="zeptat" aria-labelledby="zeptat-h">
+      <h2 id="zeptat-h">Položit otázku</h2>
+      <p>Napište co nejkonkrétněji, kde a o co jde. Na fóru zveřejníme otázku, vaši funkci a obec, jméno a e-mail zůstanou skryté.</p>
+      <form class="fo-form" id="fo-form" novalidate>
+        <div class="two">
+          <label for="fo-name">Jméno a příjmení<input id="fo-name" name="name" autocomplete="name" required></label>
+          <label for="fo-role">Funkce<select id="fo-role" name="role" required>
+            <option value="">Vyberte…</option>
+            <option>Starosta / starostka</option><option>Místostarosta / místostarostka</option><option>Primátor / primátorka</option>
+            <option>Člen / členka zastupitelstva</option><option>Obecní nebo městský úřad</option><option>Škola</option>
+            <option>Spolek nebo ekocentrum</option><option>Obyvatel / obyvatelka</option><option>Jiné</option>
+          </select></label>
+        </div>
+        <div class="two">
+          <label for="fo-place">Obec nebo organizace<input id="fo-place" name="place" autocomplete="address-level2"></label>
+          <label for="fo-email">E-mail<input id="fo-email" name="email" type="email" autocomplete="email" required><span class="hint">Pošleme na něj potvrzovací odkaz a později odpověď.</span></label>
+        </div>
+        <div class="two">
+          <label for="fo-topic">Téma<select id="fo-topic" name="topic" required></select></label>
+          <label for="fo-expert">Komu je otázka určena<select id="fo-expert" name="expert" required><option value="">Načítám odborníky…</option></select></label>
+        </div>
+        <label for="fo-body">Otázka<textarea id="fo-body" name="body" maxlength="4000" required></textarea></label>
+        <div class="fo-hp" aria-hidden="true"><label>Web<input name="web" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input type="checkbox" id="fo-consent" required>Souhlasím se zveřejněním otázky s mou funkcí a obcí a se zpracováním jména a e-mailu Sdružením měst a obcí Východní Moravy pro vyřízení otázky.</label>
+        <div><button class="fo-btn y" type="submit" id="fo-send">Odeslat otázku</button></div>
+        <div id="fo-msg" role="status"></div>
+      </form>
+    </section>
+
+    <section class="pro-sec" id="odbornici" aria-labelledby="odbornici-h">
+      <h2 id="odbornici-h">Kdo odpovídá</h2>
+      <div class="fo-experts" id="fo-experts"><p class="fo-empty">Načítám odborníky…</p></div>
+    </section>
+
+    <section class="pro-sec" aria-labelledby="pravidla-h">
+      <h2 id="pravidla-h">Pravidla fóra</h2>
+      <ul class="fo-rules">
+        <li>Každou otázku před odesláním odborníkovi zkontroluje moderátor.</li>
+        <li>Přesná místa výskytu vzácných druhů neuvádějte, odborník je případně probere s vámi e-mailem.</li>
+        <li>Fórum neslouží k hlášení přestupků. Ty patří správě CHKO nebo obci.</li>
+        <li>Odpovědi jsou doporučení, ne závazné stanovisko orgánu ochrany přírody.</li>
+        <li>Psát můžete česky i slovensky.</li>
+        <li>Z jedné e-mailové adresy lze poslat nejvýš tři otázky denně.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <ul class="site-footer-links">
+        <li><a href="index.html">Domů</a></li>
+        <li><a href="zivot-bilych-karpat.html">Expedice Karpaty</a></li>
+        <li><a href="dobrodruzstvi.html">Dobrodružství</a></li>
+        <li><a href="hry.html">Hry</a></li>
+        <li><a href="pro-skoly.html">Pro školy</a></li>
+        <li><a href="pro-obce.html">Pro obce</a></li>
+        <li><a href="quiz.html">Kvíz</a></li>
+        <li><a href="forum.html" aria-current="page">Fórum</a></li>
+        <li><a href="strategie.html">Strategie</a></li>
+        <li><a href="index.html#o-projektu">O projektu</a></li>
+        <li><a href="akce.html">Akce</a></li>
+        <li><a href="https://www.karpaty.bio/" target="_blank" rel="noopener">karpaty.bio</a></li>
+      </ul>
+      <span class="site-footer-copy">Sdružení měst a obcí Východní Moravy – CHKO Bílé Karpaty</span>
+      <p class="site-footer-eu">Projekt je spolufinancován Evropskou unií z programu Interreg Slovensko – Česko.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* Odborné fórum: reads public views from Supabase, sends questions to the "forum" Edge Function */
+    (function () {
+      var SB = 'https://rszolmfcmwtpuotdtjey.supabase.co', KEY = 'sb_publishable_OBvVMO_WyPZtq7dZvLWSEQ_j-t_K2A9';
+      var TOPICS = ['Louky a jejich péče', 'Invazní druhy', 'Voda v krajině', 'Stromy a lesy', 'Drony, data a mapy', 'Projekty obcí', 'Školy a výuka', 'Jiné'];
+      var $ = function (id) { return document.getElementById(id); };
+      var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      var fmt = function (d) { return new Date(d).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' }); };
+      var qs = [], cur = 'Vše', sel = null;
+
+      $('fo-topic').innerHTML = '<option value="">Vyberte…</option>' + TOPICS.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('');
+
+      var STAV = { 'overeno': ['ok', 'Děkujeme, e-mail je potvrzený. Otázku teď zkontroluje moderátor a pošle ji odborníkovi.'],
+                   'neplatny-odkaz': ['err', 'Potvrzovací odkaz už neplatí. Pošlete prosím otázku znovu.'] };
+      var st = STAV[new URLSearchParams(location.search).get('stav')];
+      if (st) $('stav').innerHTML = '<p class="fo-note ' + st[0] + '">' + esc(st[1]) + '</p>';
+
+      if (!SB || !KEY) {  /* backend not connected yet */
+        $('fo-list').innerHTML = '<p class="fo-empty">Fórum spouštíme. První otázky a odpovědi se tu objeví brzy.</p>';
+        $('fo-experts').innerHTML = '<p class="fo-empty">Seznam odborníků doplňujeme.</p>';
+        $('fo-expert').innerHTML = '<option value="">Seznam odborníků doplňujeme</option>';
+        $('fo-send').disabled = true;
+        $('fo-msg').innerHTML = '<p class="fo-note">Odesílání otázek spustíme v nejbližších dnech.</p>';
+        return;
+      }
+      var get = function (path) { return fetch(SB + '/rest/v1/' + path, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } }).then(function (r) { if (!r.ok) throw r; return r.json(); }); };
+
+      get('forum_public_experts?select=id,name,role,topics&order=sort,name').then(function (ex) {
+        $('fo-experts').innerHTML = ex.length ? ex.map(function (e) { return '<div class="fo-expert"><b>' + esc(e.name) + '</b><span>' + esc(e.role) + '</span>' + (e.topics ? '<span>' + esc(e.topics) + '</span>' : '') + '</div>'; }).join('')
+          : '<p class="fo-empty">Seznam odborníků doplňujeme.</p>';
+        $('fo-expert').innerHTML = ex.length ? '<option value="">Vyberte odborníka…</option>' + ex.map(function (e) { return '<option value="' + esc(e.id) + '">' + esc(e.name + ' – ' + e.role) + '</option>'; }).join('')
+          : '<option value="">Seznam odborníků doplňujeme</option>';
+        if (!ex.length) $('fo-send').disabled = true;
+      }).catch(function () { $('fo-experts').innerHTML = '<p class="fo-empty">Seznam odborníků se nepodařilo načíst. Obnovte prosím stránku.</p>'; });
+
+      function chips() {
+        var used = TOPICS.filter(function (t) { return qs.some(function (q) { return q.topic === t; }); });
+        $('fo-chips').innerHTML = ['Vše'].concat(used).map(function (t) { return '<button class="fo-chip" type="button" aria-pressed="' + (t === cur) + '">' + esc(t) + '</button>'; }).join('');
+      }
+      function list() {
+        var items = qs.filter(function (q) { return cur === 'Vše' || q.topic === cur; });
+        $('fo-list').innerHTML = items.length ? items.map(function (q) {
+          var ok = q.answers && q.answers.length;
+          return '<button class="fo-th" type="button" id="q-' + esc(q.id) + '" data-id="' + esc(q.id) + '" aria-current="' + (q.id === sel) + '"><b>' + esc(q.body.length > 140 ? q.body.slice(0, 137) + '…' : q.body) + '</b>' +
+            '<span class="fo-meta"><span>' + esc(q.topic) + '</span><span>' + fmt(q.created_at) + '</span><span class="fo-st' + (ok ? ' ok' : '') + '">' + (ok ? 'Zodpovězeno' : 'Čeká na odpověď') + '</span></span></button>';
+        }).join('') : '<p class="fo-empty">Zatím tu nejsou žádné otázky. Buďte první a <a href="#zeptat">položte otázku</a>.</p>';
+      }
+      function show(id) {
+        var q = qs.filter(function (x) { return x.id === id; })[0]; if (!q) return;
+        sel = id; var d = $('fo-detail'); d.hidden = false;
+        var who = [q.asker_role, q.asker_place].filter(Boolean).join(', ');
+        d.innerHTML = '<div class="fo-who"><b>' + esc(who) + '</b> · ' + esc(q.topic) + ' · ' + fmt(q.created_at) + '</div><p class="fo-q">' + esc(q.body) + '</p>' +
+          ((q.answers && q.answers.length) ? q.answers.map(function (a) {
+            return '<div class="fo-ans"><div class="fo-who"><b>' + esc(q.expert_name) + '</b>, ' + esc(q.expert_role) + '<span class="fo-stamp">Odpověděl odborník</span></div><p>' + esc(a.body) + '</p></div>';
+          }).join('') : '<div class="fo-ans"><p>Otázka je u odborníka (' + esc(q.expert_name) + '). Odpověď se tu objeví, jakmile odpoví.</p></div>');
+        list();
+      }
+      $('fo-chips').addEventListener('click', function (e) { var b = e.target.closest('.fo-chip'); if (!b) return; cur = b.textContent; chips(); list(); });
+      $('fo-list').addEventListener('click', function (e) { var b = e.target.closest('.fo-th'); if (b) show(b.dataset.id); });
+
+      get('forum_public_questions?select=*&order=created_at.desc&limit=200').then(function (rows) {
+        qs = rows; chips(); list();
+        var h = location.hash.match(/^#q-(.+)$/);
+        show(h ? h[1] : (qs[0] && qs[0].id));
+        if (h && $('q-' + h[1])) $('q-' + h[1]).scrollIntoView({ block: 'center' });
+      }).catch(function () { $('fo-list').innerHTML = '<p class="fo-empty">Otázky se nepodařilo načíst. Obnovte prosím stránku.</p>'; });
+
+      $('fo-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = e.target, m = $('fo-msg'), b = $('fo-send'), miss = [];
+        if (f.elements['name'].value.trim().length < 2) miss.push('jméno');
+        if (!f.elements['role'].value) miss.push('funkci');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.elements['email'].value.trim())) miss.push('platný e-mail');
+        if (!f.elements['topic'].value) miss.push('téma');
+        if (!f.elements['expert'].value) miss.push('odborníka');
+        if (f.elements['body'].value.trim().length < 15) miss.push('otázku (aspoň jednu větu)');
+        if (!$('fo-consent').checked) miss.push('souhlas se zpracováním údajů');
+        if (miss.length) { m.innerHTML = '<p class="fo-note err">Doplňte prosím: ' + esc(miss.join(', ')) + '.</p>'; return; }
+        b.disabled = true; m.innerHTML = '<p class="fo-note">Odesílám…</p>';
+        fetch(SB + '/functions/v1/forum?action=ask', { method: 'POST', headers: { 'content-type': 'application/json', apikey: KEY },
+          body: JSON.stringify({ name: f.elements['name'].value, role: f.elements['role'].value, place: f.elements['place'].value, email: f.elements['email'].value, topic: f.elements['topic'].value,
+                                 expert: f.elements['expert'].value, body: f.elements['body'].value, web: f.elements['web'].value, consent: $('fo-consent').checked }) })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+          .then(function (x) {
+            if (!x.ok) throw new Error(x.j.error || 'Odeslání se nepodařilo.');
+            m.innerHTML = '<p class="fo-note ok"><b>Skoro hotovo.</b> Na ' + esc(f.elements['email'].value) + ' jsme poslali odkaz. Klikněte na něj a otázka půjde k moderátorovi.</p>';
+            f.reset();
+          })
+          .catch(function (err) { m.innerHTML = '<p class="fo-note err">' + esc(err.message || 'Odeslání se nepodařilo. Zkuste to prosím znovu.') + '</p>'; })
+          .then(function () { b.disabled = false; });
+      });
+    })();
+  </script>
+  <script src="assets/site.js?v=20261021c"></script>
+  <script>
+    // Section switcher: keeps --nav-h in sync with the site menu, shows a shadow once it sticks
+    // and highlights the section that is currently on screen.
+    (function () {
+      var bar = document.querySelector('.sec-switch');
+      var nav = document.querySelector('.site-nav');
+      if (!bar) return;
+      var links = Array.prototype.slice.call(bar.querySelectorAll('a[href^="#"]'));
+      var root = document.documentElement;
+
+      var measure = function () { if (nav) root.style.setProperty('--nav-h', nav.offsetHeight + 'px'); };
+      measure();
+      window.addEventListener('resize', measure);
+
+      var stuck = function () {
+        var top = parseFloat(getComputedStyle(bar).top) || 0;
+        bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= top + 0.5 && window.scrollY > 0);
+      };
+      window.addEventListener('scroll', stuck, { passive: true });
+      stuck();
+
+      var setActive = function (id) {
+        links.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      };
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        links.forEach(function (a) {
+          var sec = document.getElementById(a.getAttribute('href').slice(1));
+          if (sec) io.observe(sec);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
