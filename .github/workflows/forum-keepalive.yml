@@ -1,0 +1,31 @@
+# Keeps the free Supabase project of the Odborné fórum awake.
+# Supabase pauses free projects after about a week without any request; this reads one row of the
+# public forum view every second day. Uses only the public (publishable) key that is already in forum.html.
+name: Odborné fórum – udržení Supabase v provozu
+
+on:
+  schedule:
+    - cron: "17 6 */2 * *"   # every second day, 06:17 UTC
+  workflow_dispatch:          # manual run from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Načíst fórum z databáze
+        env:
+          SB_URL: https://rszolmfcmwtpuotdtjey.supabase.co
+          SB_KEY: sb_publishable_OBvVMO_WyPZtq7dZvLWSEQ_j-t_K2A9
+        run: |
+          code=$(curl -s -o body.json -w '%{http_code}' --retry 3 --retry-delay 20 \
+            -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" \
+            "$SB_URL/rest/v1/forum_public_experts?select=id&limit=1")
+          echo "HTTP $code: $(head -c 200 body.json)"
+          if [ "$code" != "200" ]; then
+            echo "::error::Supabase neodpovídá (HTTP $code). Projekt je možná pozastavený – obnovte ho v Supabase (Restore project)."
+            exit 1
+          fi
