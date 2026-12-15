@@ -10,8 +10,8 @@
 <link rel="icon" href="assets/icons/logo-innomethod.svg" type="image/svg+xml">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <title>Strategie Bílé Karpaty – INNOMETHOD</title>
-<script src="assets/i18n.js?v=20261214b"></script>
-<script src="assets/strategie-sk.js?v=20261202b"></script>
+<script src="assets/i18n.js?v=20261215a"></script>
+<script src="assets/strategie-sk.js?v=20261215a"></script>
 <style>
 /* Vizuál převzatý z webu INNOMETHOD (krémová, tmavě zelená, žlutá, zaoblené karty); záměrně jen světlý vzhled jako původní web */
 :root{
@@ -364,7 +364,7 @@ legend{font-weight:800;color:var(--dark-green);margin-bottom:8px;padding:0;font-
 .tip-row:hover{background:var(--cream-soft)}
 .tip-row.on{background:var(--yellow-soft)}
 .tip-row .tt{grid-area:t;font-size:15.5px}
-.tip-row .tc{grid-area:c;font-size:13px;color:var(--mid-green);font-weight:700}
+.tip-row .tc{grid-area:c;font-size:13px;color:var(--text-muted);font-weight:600}
 .tbtn{grid-area:b;font:700 13.5px var(--font);border:1.5px solid var(--dark-green);background:var(--white);color:var(--dark-green);padding:7px 13px;border-radius:var(--radius-full);cursor:pointer;white-space:nowrap}
 .tbtn[aria-pressed="true"]{background:var(--dark-green);color:var(--white)}
 .reco{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center;background:var(--white);border:2px solid var(--yellow);border-radius:var(--radius-lg);padding:16px 20px}
@@ -543,8 +543,8 @@ function homeHtml(){
     </div>
     <figure class="hero-fig"><img class="hero-img" src="assets/strategie/hreben.webp?v=20261112" width="1500" height="1000" alt="Louky v Čertoryjích za večerního slunce"><span class="photo-credit">Foto: Jitka Říhová</span></figure>
   </section>
-  <div class="sec-head"><h2>Vyberte, kde začít</h2><p>Kapitoly na sebe navazují, ale můžete přeskakovat. Prošlé kapitoly označíme žlutě.</p></div>
-  <div class="ch-grid">${S.map((s,i)=>`<a class="ch-card" href="#${s.id}"><div class="ph"><img src="assets/strategie/${s.img}.webp?v=20261112" alt="" loading="lazy"><span class="no">${i+1}</span>${seen.has(s.id)?'<span class="done">✓ prošlo</span>':""}</div><div class="b"><h3>${esc(s.h)}</h3><p>${esc(s.teaser)}</p></div></a>`).join("")}</div>
+  <div class="sec-head"><h2>Vyberte, kde začít</h2><p>Kapitoly na sebe navazují, ale můžete přeskakovat. Dokončené kapitoly označíme žlutě.</p></div>
+  <div class="ch-grid">${S.map((s,i)=>`<a class="ch-card" href="#${s.id}"><div class="ph"><img src="assets/strategie/${s.img}.webp?v=20261112" alt="" loading="lazy"><span class="no">${i+1}</span>${seen.has(s.id)?'<span class="done">✓ dokončeno</span>':""}</div><div class="b"><h3>${esc(s.h)}</h3><p>${esc(s.teaser)}</p></div></a>`).join("")}</div>
   <h2 class="sr-only">Pro obce a další skupiny</h2>
   ${zctaHtml(true)}
   ${recoHtml()}
@@ -1014,6 +1014,7 @@ const G = [
 const GS = G.map(g=>({id:g.id,t:"Pro: "+g.t,items:g.groups.map(x=>x[0])}));
 const tipKey = g => "tip-"+g.id;
 
+const tcText=c=>!c?"":c===1?"Zkouší to i 1 další člověk":c<5?`Zkoušejí to i ${c} další lidé`:`Zkouší to i ${c} dalších lidí`;
 function tipCount(g,key){ if(!online) return 0; return moods.filter(m=>!m.mine && Array.isArray(m.a?.[tipKey(g)]) && m.a[tipKey(g)].includes(key)).length; }
 
 function hubHtml(){
@@ -1036,7 +1037,7 @@ function groupHtml(g){
    <div class="card" style="background:var(--green-soft);border-color:var(--green-soft)"><div class="k">Proč na vás záleží</div><p style="font-size:17px">${esc(g.why)}</p></div>
    ${g.id==="pro-obce"?zctaHtml():""}
    <div class="row" style="justify-content:space-between"><h3 style="font-size:22px">Co můžete udělat</h3><span class="progress" id="tipprog">${mine.length}/${total} zkusím</span></div>
-   <div class="list">${g.groups.map((grp,ci)=>`<div class="card"><h3>${grp[0]}</h3><div class="tips">${grp[1].map((tip,ti)=>{const key=ci+"-"+ti, on=mine.includes(key), c=tipCount(g,key);return `<div class="tip-row${on?" on":""}"><span class="tt">${esc(tip)}</span><button type="button" class="tbtn" data-tip="${key}" aria-pressed="${on}">${on?"✓ Zkusím":"Zkusím to"}</button><span class="tc" data-tc="${key}">${c?`+${c} ${c===1?"další":"dalších"}`:""}</span></div>`}).join("")}</div></div>`).join("")}</div>
+   <div class="list">${g.groups.map((grp,ci)=>`<div class="card"><h3>${grp[0]}</h3><div class="tips">${grp[1].map((tip,ti)=>{const key=ci+"-"+ti, on=mine.includes(key), c=tipCount(g,key);return `<div class="tip-row${on?" on":""}"><span class="tt">${esc(tip)}</span><button type="button" class="tbtn" data-tip="${key}" aria-pressed="${on}">${on?"✓ Zkusím":"Zkusím to"}</button><span class="tc" data-tc="${key}">${tcText(c)}</span></div>`}).join("")}</div></div>`).join("")}</div>
    <div class="two">
     <div class="panel"><h4>S čím vám pomůže projekt</h4>${g.help.map(h=>`<div class="ov-c" style="padding:6px 0"><b>${h[0]}</b><span class="status">${h[1]}</span></div>`).join("")}</div>
     <div class="panel"><h4>Související opatření strategie</h4><div class="filters">${g.measures.map(id=>{const m=M.find(x=>x[0]===id);return `<a class="chip ${m[4]==="vysoká"?"vys":"str"}" style="text-decoration:none;font-size:13px;padding:5px 11px" href="#opatreni">${m[0]} ${m[1]}</a>`}).join("")}</div>${g.id==="pro-obce"?`<p class="src" style="margin-top:6px">Podrobné karty pro obce najdete v kapitole <a href="#obce">Pro obce</a>, zdroje v kapitole <a href="#financovani">Financování</a>.</p>`:""}</div>
@@ -1181,7 +1182,7 @@ async function loadMoods(){
 function refreshCounts(){
   const id=location.hash.slice(1); const sec=S.find(x=>x.id===id)||(id==="data"?D:null); const k=document.getElementById("kres");
   if(k && sec && quick[id]!=null && (!Array.isArray(quick[id])||quick[id].length)) k.innerHTML=resultsHtml(sec);
-  const gg=G.find(x=>x.id===id); if(gg) document.querySelectorAll("[data-tc]").forEach(el=>{const c=tipCount(gg,el.dataset.tc);el.textContent=c?`+${c} ${c===1?"další":"dalších"}`:""});
+  const gg=G.find(x=>x.id===id); if(gg) document.querySelectorAll("[data-tc]").forEach(el=>{const c=tipCount(gg,el.dataset.tc);el.textContent=tcText(c)});
 }
 
 function asText(){
