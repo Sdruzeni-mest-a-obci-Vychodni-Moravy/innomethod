@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dnes na louku, zítra na Mars</title>
+<meta name="description" content="Hry, výlety a krátké filmy z Bílých Karpat i ze světa robotů. Zdarma, bez instalace a bez registrace.">
+<link rel="canonical" href="https://sdruzeni-mest-a-obci-vychodni-moravy.github.io/innomethod/hry-a-vylety.html">
+<meta property="og:title" content="Dnes na louku, zítra na Mars">
+<meta property="og:description" content="Hry, rodinné výlety a krátké filmy pro děti i dospělé. Bez instalace a bez registrace.">
+<meta property="og:image" content="https://sdruzeni-mest-a-obci-vychodni-moravy.github.io/innomethod/assets/hry-a-vylety/nahled.jpg">
+<meta property="og:locale" content="cs_CZ">
+<style>
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(assets/hry-a-vylety/poppins-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(assets/hry-a-vylety/poppins-latin-ext-600-normal.woff2);unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+2113,U+20A0-20AB}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(assets/hry-a-vylety/poppins-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(assets/hry-a-vylety/poppins-latin-ext-700-normal.woff2);unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+2113,U+20A0-20AB}
+@font-face{font-family:'Open Sans';font-weight:300 800;font-display:swap;src:url(assets/hry-a-vylety/open-sans-latin-wght-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Open Sans';font-weight:300 800;font-display:swap;src:url(assets/hry-a-vylety/open-sans-latin-ext-wght-normal.woff2);unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+2113,U+20A0-20AB}
+
+:root{color-scheme:light;--krem:#f6f3ea;--les:#2f4830;--louka:#3f5c40;--trava:#6d8f65;--oval:#b9dcb4;--slunce:#fed711;--lev:#626298;--lev2:#7777b0;--svetla:#e7e7f2;--noc:#2e2d52;--more:#00706f;--text:#2c2c28}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--krem);color:var(--text);font:17px/1.6 'Open Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.p{font-family:Poppins,system-ui,sans-serif}
+h1,h2{font-weight:700;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(1.85rem,4vw,2.9rem)}h3{font-size:1.2rem;line-height:1.25;margin:0;font-weight:600}
+p{margin:0;text-wrap:pretty}img{display:block;max-width:100%}a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--slunce);outline-offset:3px;box-shadow:0 0 0 3px var(--noc)}
+.w{max-width:1200px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 24px;border-radius:99px;border:0;background:var(--slunce);color:var(--noc);font-weight:600;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px);background:#ffe34d}
+.btn.b{background:#fff;color:var(--les)}
+.lead{font-size:clamp(1.05rem,1.5vw,1.2rem);max-width:56ch;margin-top:16px}
+.kopce{display:block;width:100%;height:clamp(40px,7vw,96px);margin-bottom:-1px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<!-- Obec si sem může doplnit svůj název a adresu webu, např. data-obec="Hvozdná" data-web="https://www.hvozdna.eu". V hlavičce se pak objeví odkaz zpět na web obce. -->
+<body data-obec="" data-web="">
+
+<style>
+.hl{background:#fff}.hl .w{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:12px}
+.hl img{height:auto}.hl .s{width:clamp(112px,15vw,160px)}.hl .i{width:clamp(158px,24vw,262px)}
+.zpet{background:var(--les);color:#fff;font-size:15px}.zpet .w{padding-block:8px}
+.hero{position:relative;background:#d3e9ea;overflow:hidden;color:var(--les)}
+.hero .t{position:relative;z-index:2;padding-block:clamp(36px,6vw,76px) 0;min-height:clamp(520px,50vw,800px)}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);max-width:9.5em}
+.hero .lead{max-width:32em;color:#24392a}.hero .a{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.sc{position:absolute;inset:0;pointer-events:none}.sc svg{position:absolute;inset:0;width:100%;height:100%}
+.sc img{position:absolute;height:auto;bottom:4%}
+.sc .k{width:clamp(190px,20vw,290px);left:45%}.sc .r{width:clamp(165px,16.5vw,240px);right:7%;bottom:9%}
+.hv{animation:hv 5s ease-in-out infinite}@keyframes hv{50%{translate:0 -10px}}
+@media(max-width:820px){.hero .t{min-height:0;padding-bottom:10px}.hero h1{max-width:8em}.sc{position:relative;height:max(330px,49vw);inset:auto}.sc .k{width:172px;left:4%}.sc .r{width:142px;right:6%;bottom:8%}}
+</style>
+<div class="zpet" id="zpet" hidden><div class="w"><a></a></div></div>
+<header class="hl"><div class="w">
+  <a href="https://smovm.cz/" target="_blank" rel="noopener"><img class="s" src="assets/hry-a-vylety/smovm.webp" width="800" height="239" alt="Sdružení měst a obcí Východní Moravy"></a>
+  <a href="https://www.sk-cz.eu" target="_blank" rel="noopener"><img class="i" src="assets/hry-a-vylety/interreg.webp" width="900" height="192" alt="Interreg Slovensko – Česko, spolufinancováno Evropskou unií"></a>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="w t">
+    <h1>Dnes na louku, zítra na Mars</h1>
+    <p class="lead">Hry, rodinné výlety a krátké filmy pro děti i dospělé. Nic neinstalujete, nikam se neregistrujete a první hru máte hned pod obrázkem.</p>
+    <div class="a"><a class="btn" href="#hra">Zahrát si hned</a><a class="btn b" href="#vylety">Vybrat výlet</a></div>
+  </div>
+  <div class="sc" aria-hidden="true">
+    <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice">
+      <path fill="#4e4e81" d="M812 700C760 560 792 420 880 316 962 220 1000 96 1150 60c130-31 240 10 320 60v580z"/>
+      <path fill="#3d3c69" d="M930 700c-40-120 0-240 90-320 96-86 130-190 250-206 80-11 140 20 190 50v476z"/>
+      <g fill="#fff"><circle cx="1010" cy="250" r="2.5"/><circle cx="1090" cy="150" r="3"/><circle cx="1180" cy="300" r="2"/><circle cx="1230" cy="120" r="2.5"/><circle cx="1390" cy="260" r="3"/><circle cx="930" cy="370" r="2.5"/><circle cx="1060" cy="360" r="2"/><circle cx="1330" cy="140" r="2"/><circle cx="1150" cy="220" r="2"/><circle cx="1290" cy="330" r="2.5"/></g>
+      <g><circle cx="1120" cy="262" r="30" fill="#8fc7dd"/><path d="M1096 250c12-12 26-6 30 2s-8 10-14 8-12 4-16-10zM1122 276c8-6 20-4 22 2-5 8-12 12-20 13-4-5-5-11-2-15z" fill="#6d8f65"/></g>
+      <circle cx="1370" cy="180" r="13" fill="#d1d1e5"/><circle cx="1300" cy="225" r="7" fill="#a9a9d0"/>
+      <g fill="#fff" opacity=".85"><path d="M770 110a26 26 0 0 1 48-12 20 20 0 0 1 34 14 14 14 0 0 1-2 28h-78a16 16 0 0 1-2-30z"/></g>
+      <path fill="#a9cbb0" d="M0 520c140-70 260-76 420-30 130 37 230-40 360-34 60 3 110 22 160 50v194H0z"/>
+      <path fill="#b9502f" d="M800 560c90-40 150-96 250-92 90 4 140 60 220 50 70-9 110-50 170-56v238H760z"/>
+      <path fill="#8fb685" d="M0 570c160-56 330-40 470-4 150 38 250-20 380-12 70 5 120 40 170 90v56H0z"/>
+      <path fill="#cc6a41" d="M900 640c80-66 190-84 300-64 90 16 160-6 240-34v158H860z"/>
+      <g><path fill="#f6f3ea" d="M505 520h34v30h-34zM552 528h26v24h-26zM590 516h30v30h-30z"/><path fill="#a4452b" d="M499 522l23-20 23 20zM547 530l18-16 18 16zM584 518l21-19 21 19z"/><path fill="#5d4a36" d="M640 496h12v52h-12z"/><path fill="#3b2f25" d="M632 498l14-26 14 26z"/></g>
+      <g fill="#5f8a58"><circle cx="470" cy="534" r="22"/><circle cx="690" cy="532" r="19"/><circle cx="716" cy="540" r="14"/><circle cx="330" cy="540" r="17"/><circle cx="300" cy="548" r="22"/></g>
+      <g><path d="M1016 566a46 46 0 0 1 92 0z" fill="#e7e7f2"/><path d="M1050 566v-18a12 12 0 0 1 24 0v18z" fill="#4e4e81"/><path d="M1104 566a26 26 0 0 1 52 0z" fill="#d1d1e5"/><path d="M1062 520v-34" stroke="#e7e7f2" stroke-width="3"/><circle cx="1062" cy="484" r="5" fill="#fed711"/></g>
+      <path fill="#6d8f65" d="M0 634c130-46 300-44 440-10 160 38 260-18 400 0 80 10 130 40 160 76H0z"/>
+      <path fill="#3f5c40" d="M0 676c200-34 420-26 560-8 110 14 190 6 260 32H0z"/>
+      <path d="M20 690C180 600 300 690 440 640s210 30 330-6 120-70 220-30 150 60 260 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 17"/>
+      <g id="kv"></g>
+    </svg>
+    <img class="k" src="assets/hry-a-vylety/karpik.webp" alt=""><img class="r hv" src="assets/hry-a-vylety/robot.webp" alt="">
+  </div>
+</section>
+
+<style>
+.hra{background:var(--louka);color:#fff;padding-block:clamp(44px,6vw,80px)}
+.hra .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.st{display:flex;gap:22px;margin-top:26px;align-items:baseline;flex-wrap:wrap}.st b{font:700 2.1rem/1 Poppins;color:var(--slunce);font-variant-numeric:tabular-nums}
+.st span{white-space:nowrap}
+.msg{min-height:3.3em;margin-top:18px;font-weight:600}
+.kk{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2vw,22px);position:relative}
+.kar{position:relative;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 6px #fff,inset 0 0 0 10px var(--trava),0 14px 0 #2f4830}
+.kar button{position:absolute;aspect-ratio:1;border:0;background:none;padding:0;border-radius:50%;translate:-50% -50%;transition:scale .15s}
+.kar button:hover{scale:1.08}.kar img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.kar .ok{background:var(--slunce);z-index:2;animation:ok .5s}.kar .ne{animation:ne .35s}.kar .tip{animation:tip 1s 3}
+@keyframes ok{50%{scale:1.25}}@keyframes ne{25%{translate:-56% -50%}75%{translate:-44% -50%}}@keyframes tip{50%{scale:1.15;background:#fff3a8}}
+.kon{position:absolute;inset:-6px;border-radius:32px;background:var(--krem);color:var(--les);display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;gap:10px;z-index:3}
+.kon h3{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:700}.kon img{width:96px}.kon p{max-width:36ch;font-size:16px}.kon .btn{min-height:44px}
+@media(max-width:820px){.hra .g{grid-template-columns:1fr}.kon{position:static;grid-column:1/-1}}
+</style>
+<section class="hra" id="hra"><div class="w g">
+  <div>
+    <h2>Který obrázek je na obou kartách?</h2>
+    <p class="lead">Dvě karty, vždycky jen jeden společný obrázek. Klepněte na něj dřív než ten, kdo vám kouká přes rameno.</p>
+    <div class="st"><span><b id="kolo">1</b> / 6 dvojic</span><span><b id="cas">0,0</b> s</span></div>
+    <p class="msg" id="hmsg" role="status">Čas se rozběhne prvním klepnutím.</p>
+  </div>
+  <div class="kk" id="kk"><div class="kar"></div><div class="kar"></div>
+    <div class="kon" id="kon" hidden><img src="assets/hry-a-vylety/dabble.webp" alt=""><h3 id="kont"></h3><p id="konp"></p><button class="btn" id="znovu">Ještě jednou</button></div>
+  </div>
+</div></section>
+
+<style>
+.vic{padding-block:clamp(44px,6vw,76px)}
+.vic .h{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.hk{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.hk>img{width:112px;height:112px;object-fit:cover;margin-bottom:6px}.hk .o{border-radius:50%}
+.hk h3{color:var(--les)}.hk p{font-size:16px;line-height:1.5}
+.cip{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.cip a,.cip button{display:inline-flex;align-items:center;min-height:44px;padding:6px 15px;border-radius:99px;background:#e4edde;color:var(--les);text-decoration:none;font-weight:600;font-size:15px;border:0;line-height:1.25;text-align:left}
+.cip a:hover{background:var(--slunce)}
+.cip a.hr{background:var(--slunce);padding-inline:22px}.cip a.hr:hover{background:#ffe34d}
+@media(max-width:980px){.vic .h{grid-template-columns:1fr 1fr}}@media(max-width:560px){.vic .h{grid-template-columns:1fr}.hk{display:grid;grid-template-columns:88px 1fr;column-gap:16px;align-items:center}.hk>img{width:88px;height:88px;grid-row:1/3;margin:0}.hk .cip{grid-column:1/-1}}
+</style>
+<section class="vic"><div class="w">
+  <h2 style="color:var(--les)">To byla jen rozcvička</h2>
+  <p class="lead">Tady jsou celé hry z bělokarpatských luk a lesů. Otevřou se v novém okně.</p>
+  <div class="h">
+    <article class="hk"><img src="assets/hry-a-vylety/dabble.webp" alt="" loading="lazy"><h3>Karpaty Dabble</h3><p>Postřeh pro dva hráče, od 6 let. Vyberte si prostředí:</p><div class="cip" data-z="https://karpaty-dabble.lovable.app/"><a href="les">Starý les</a><a href="louka">Louka</a><a href="skala">Bradlo</a><a href="voda">Zatopený lom</a></div></article>
+    <article class="hk"><img src="assets/hry-a-vylety/pexeso.webp" alt="" loading="lazy"><h3>Karpaty Pexeso</h3><p>Zvládnou ho už čtyřletí. U každé dvojice čeká zajímavost.</p><div class="cip" data-z="https://otoc-a-najdi.lovable.app/"><a href="bezni-motyli">Běžní motýli</a><a href="vzacni-motyli">Vzácní motýli</a><a href="ovocne-stromy">Ovocné stromy</a><a href="invazivni-druhy">Invazní druhy</a></div></article>
+    <article class="hk"><img class="o" src="assets/hry-a-vylety/kviz.webp" alt="" loading="lazy"><h3>Poznej Bílé Karpaty</h3><p>Kvíz o krajině, rostlinách a zvířatech. Změřte se s dětmi, nemusí to dopadnout podle vás.</p><div class="cip"><a class="hr" href="https://sdruzeni-mest-a-obci-vychodni-moravy.github.io/innomethod/quiz.html">Spustit kvíz</a></div></article>
+    <article class="hk"><img class="o" src="assets/hry-a-vylety/poznavacka.webp" alt="" loading="lazy"><h3>Poznávačka vzácných druhů</h3><p>Orchideje, brouci a další obyvatelé, které máme skoro za humny.</p><div class="cip"><a class="hr" href="https://poznavacka-bile-karpaty.lovable.app/">Začít poznávat</a></div></article>
+  </div>
+  <p style="margin-top:22px">Radši papír? <a href="https://sdruzeni-mest-a-obci-vychodni-moravy.github.io/innomethod/pro-skoly.html#pexesa" target="_blank" rel="noopener"><b>Pexesa si můžete vytisknout</b></a> a vzít na chalupu.</p>
+</div></section>
+
+<style>
+.vyl{background:var(--oval);color:var(--les);padding-block:clamp(44px,6vw,76px) 0}
+.vyl .u{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:30px;align-items:end}
+.vyl .u img{width:100%;max-width:500px;justify-self:end}
+.tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:8px}
+.tr a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:.72;border-radius:24px;overflow:hidden;color:#fff;text-decoration:none;background:var(--les)}
+.tr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .5s}.tr a:hover img{scale:1.06}
+.tr div{position:relative;padding:70px 20px 20px;background:linear-gradient(transparent,#1d3020e6 46%)}
+.tr p{font-size:15px;line-height:1.45;margin-top:6px}.tr .p{font-weight:700;font-size:1.5rem;line-height:1.1;color:var(--slunce);margin:0 0 6px}
+@media(max-width:980px){.tr{grid-template-columns:1fr 1fr}}@media(max-width:820px){.vyl .u{grid-template-columns:1fr}.vyl .u img{justify-self:center;max-width:380px}}
+@media(max-width:560px){.tr{grid-template-columns:1fr}.tr a{aspect-ratio:1.25}}
+</style>
+<section class="vyl" id="vylety"><div class="w">
+  <div class="u"><div style="padding-bottom:26px"><h2>Karpík zná cestu</h2>
+    <p class="lead">Na začátku trasy naskenujete QR kód a skřítek Karpík vás vede od zastavení k zastavení. Děti plní úkoly a na konci si uloží symbol. Za všechny čtyři symboly čeká na výdejním místě odměna.</p>
+    <button class="btn" id="hlas" style="margin-top:20px">Poslechnout Karpíka</button></div>
+    <img src="assets/hry-a-vylety/karpikdeti.webp" alt="Karpík vede tři děti s batohy na výlet" loading="lazy"></div>
+  <div class="tr" data-z="https://sdruzeni-mest-a-obci-vychodni-moravy.github.io/innomethod/dobrodruzstvi-">
+    <a href="hostetin.html"><img src="assets/hry-a-vylety/t2.webp" alt="Dřevěná socha pastýře u cesty" loading="lazy"><div><p class="p">2,4 km</p><h3>Hostětín</h3><p>Hodinka mezi dřevěnými sochami a v přírodní zahradě. Dobrá na první výlet.</p></div></a>
+    <a href="zitkova.html"><img src="assets/hry-a-vylety/t4.webp" alt="Dřevěná zvonička" loading="lazy"><div><p class="p">5,4 km</p><h3>Žítková</h3><p>Dvě hodiny po Kopanicích: zvonička, stopy zvířat a příběhy chalup.</p></div></a>
+    <a href="zahrady-pod-hajem.html"><img src="assets/hry-a-vylety/t1.webp" alt="Staré ovocné stromy na louce" loading="lazy"><div><p class="p">6 km</p><h3>Zahrady pod Hájem</h3><p>Staré sady a kvetoucí louky nad Velkou nad Veličkou, asi dvě hodiny.</p></div></a>
+    <a href="komna.html"><img src="assets/hry-a-vylety/t3.webp" alt="Zbytky hradní zdi pod stromem" loading="lazy"><div><p class="p">7 km</p><h3>Komňa – Zuvačov</h3><p>Ke zřícenině kolem Modré vody a skrytých pramenů, dvě a čtvrt hodiny.</p></div></a>
+  </div></div>
+  <svg class="kopce" style="margin-top:34px" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="#7fae86" d="M0 60c200-60 380-50 560-10s380 20 520-20 260-20 360 10v56H0z"/><path fill="#2f4830" d="M0 84c240-50 420-34 640-8s420-10 800-30v50H0z"/></svg>
+</section>
+
+<style>
+.vid{background:var(--les);color:#fff;padding-block:clamp(34px,4vw,56px) 0}
+.vid .g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(22px,3vw,40px);margin-top:28px;align-items:start}
+.pl{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#1f3122}
+.pl iframe,.pl>img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.pl button{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(transparent 50%,#0f1c12c9);display:grid;place-items:center;color:#fff}
+.pl button i{width:84px;height:84px;border-radius:50%;background:var(--slunce);display:grid;place-items:center;transition:scale .15s}.pl button:hover i{scale:1.1}
+.pl .mimo{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:20px;background:#0f1c12b8}
+.pod{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;margin-top:14px}.pod b{font:600 1.2rem/1.3 Poppins}
+.nah{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nah button{position:relative;aspect-ratio:16/10;border:0;padding:0;border-radius:16px;overflow:hidden;background:#1f3122}
+.nah img{width:100%;height:100%;object-fit:cover}.nah span{position:absolute;inset:auto 0 0;padding:26px 12px 8px;background:linear-gradient(transparent,#0f1c12e0);color:#fff;font-weight:600;font-size:15px;line-height:1.2;text-align:left}
+.vid [aria-pressed=true]{box-shadow:0 0 0 4px var(--slunce)}
+.mis{margin-top:30px}.mis h3{margin-bottom:12px}.mis .cip{margin:0;padding:0}.mis .cip button{background:#47634a;color:#fff}.mis .cip button:hover{background:#587a5a}
+@media(max-width:820px){.vid .g{grid-template-columns:1fr}}
+</style>
+<section class="vid" id="zvysky"><div class="w">
+  <h2>Poznáte svůj kopec z výšky?</h2>
+  <p class="lead">Dron proletěl nad loukami, vesnicemi a rozhlednami Bílých Karpat. Většina filmů trvá ani ne dvě minuty, akorát ke kávě.</p>
+  <div class="g"><div><div class="pl" id="pl"></div><div class="pod"><b id="vn"></b><a id="vy" target="_blank" rel="noopener">Otevřít na YouTube</a></div></div>
+  <div class="nah" id="nah"></div></div>
+  <div class="mis"><h3>Další místa</h3><div class="cip" id="mis"></div></div></div>
+  <svg class="kopce" style="margin-top:44px" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="#4e4e81" d="M0 70C160 10 330 0 520 30s300 40 480 0 300-30 440 20v46H0z"/><path fill="#626298" d="M0 90c200-40 420-44 640-20s500 10 800-30v56H0z"/></svg>
+</section>
+
+<style>
+.rob{background:var(--lev);color:#fff;padding-block:clamp(34px,4vw,56px) clamp(48px,6vw,80px);position:relative;overflow:hidden}
+.rob>.w{position:relative}.rob>svg{position:absolute;overflow:visible;width:640px;right:-180px;top:120px;fill:#565689}
+.det{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(16px,3vw,44px);align-items:center;margin-top:30px}
+.det>img{width:100%;max-width:230px;justify-self:center}
+.nov{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.nov button{background:#fbf6e8;color:#25241f;border:0;border-radius:6px;padding:24px 22px 26px;text-align:left;font:600 clamp(1.02rem,1.6vw,1.25rem)/1.4 Georgia,'Times New Roman',serif;box-shadow:0 10px 0 #474775;display:flex;flex-direction:column;gap:14px;transition:rotate .2s,translate .2s;min-height:190px}
+.nov button:nth-child(1){rotate:-1.2deg}.nov button:nth-child(2){rotate:1deg}
+.nov button:not(:disabled):hover{rotate:0deg;translate:0 -4px}.nov button:disabled{cursor:default}
+.nov small{font:600 15px/1.3 'Open Sans';border-bottom:3px double #25241f;padding-bottom:9px}
+.nov .pr{background:var(--slunce)}.nov .vy{opacity:.62}
+.ver{margin-top:30px;min-height:9.5em;display:grid;gap:10px;justify-items:start;align-content:start}.ver p{max-width:68ch}.ver b.p{font-size:1.3rem;font-weight:600;color:var(--slunce)}
+.ver .btn{margin-top:6px}.ver div{display:flex;flex-wrap:wrap;gap:12px}
+.roh{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:18px;margin-top:28px}
+.roh a{background:#fff;color:var(--noc);border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:translate .15s}.roh a:hover{translate:0 -4px}
+.roh img{width:100%;height:190px;object-fit:cover}.roh div{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}.roh p{font-size:16px;line-height:1.5}
+.roh .x{margin-top:auto;padding-top:10px;font:600 16px Poppins;color:#4e4e81;text-decoration:underline;text-decoration-color:var(--slunce);text-decoration-thickness:3px;text-underline-offset:5px}
+@media(max-width:980px){.roh{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.det{grid-template-columns:1fr}.det>img{display:none}.nov,.roh{grid-template-columns:1fr}.nov button{min-height:0}.roh img{height:170px}}
+</style>
+<section class="rob" id="robot"><svg viewBox="0 0 520 500" aria-hidden="true"><path d="M421 74c62 44 92 125 86 203-6 79-48 154-112 196-64 43-150 53-226 26C93 472 27 408 8 331-12 253 15 162 72 103 129 43 216 16 290 20c50 3 92 21 131 54z"/></svg><div class="w">
+  <h2>Jedna zpráva je pravdivá. Která?</h2>
+  <p class="lead">Druhou jsme si vymysleli. Děti ve školách to odhalují s robotem po boku, teď je řada na vás.</p>
+  <div class="det"><img class="hv" src="assets/hry-a-vylety/robot2.webp" alt="" loading="lazy"><div class="nov" id="nov"></div></div>
+  <div class="ver" id="ver" role="status"></div>
+  <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-top:clamp(36px,5vw,60px)">Co si zkoušejí ve školách, zvládnete i doma</h2>
+  <p class="lead">Mobilní učebna vozila po školách roboty, tablety a stavebnice. Z jejích workshopů vznikly krátké hry do prohlížeče.</p>
+  <div class="roh" data-z="https://konekt-ed.eu/hry/">
+    <a href="vesmirny-inzenyr.html?lang=cs"><img src="assets/hry-a-vylety/mars.webp" alt="Průzkumné vozítko na Marsu" loading="lazy"><div><h3>Mise Mars</h3><p>Vyberte si astronauta a navrhněte stavbu, vozidlo nebo robota, se kterými se na Marsu dá žít.</p><span class="x">Nastoupit na misi</span></div></a>
+    <a href="chytra-robotika.html?lang=cs"><img src="assets/hry-a-vylety/gr.webp" alt="Robotické autíčko ze stavebnice" loading="lazy"><div><h3>Robot na dráze</h3><p>Postavte ho, naprogramujte a dostaňte do cíle.</p><span class="x">Postavit robota</span></div></a>
+    <a href="digitalni-badatel.html?lang=cs"><img src="assets/hry-a-vylety/gb.webp" alt="Tablet určující kvetoucí rostlinu" loading="lazy"><div><h3>Badatelská vycházka</h3><p>Deset rostlin a živočichů. Má pravdu aplikace, nebo vaše oči?</p><span class="x">Jít bádat</span></div></a>
+    <a href="ai-urbanista.html?lang=cs"><img src="assets/hry-a-vylety/gu.webp" alt="Papírový model zeleného města" loading="lazy"><div><h3>Co tomuto místu chybí?</h3><p>Zastávka, park, okolí školy. Zkuste je na chvíli spravovat vy.</p><span class="x">Zlepšit místo</span></div></a>
+  </div>
+  <p style="margin-top:24px">Chcete i lidské tělo, laboratoř nebo 3D stavby? <a href="https://konekt-ed.eu/cs/interaktivni-ukazky.html#hry" target="_blank" rel="noopener"><b>Všech osm her najdete tady</b></a>.</p>
+</div></section>
+
+<style>
+.nz{background:#fff;padding-block:clamp(44px,6vw,80px)}
+.mz{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:30px}
+.mz figure{margin:0;grid-column:span 4}.mz .n{grid-column:span 2}.mz img{width:100%;height:clamp(200px,20vw,260px);object-fit:cover;border-radius:20px}
+.mz figcaption{font-size:15px;line-height:1.4;margin-top:8px}
+.kdo{background:#e3f1df;padding-block:clamp(44px,6vw,80px)}
+.kdo .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ova{background:#fff;border-radius:50%;aspect-ratio:1.75;display:grid;place-items:center;padding:13%;rotate:-3deg}.ova img{rotate:3deg;width:100%;height:auto}
+.kdo h2{color:var(--more)}
+.pj{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:clamp(30px,4vw,48px)}
+.pj article{background:#fff;border-radius:24px;padding:26px;display:grid;gap:10px;align-content:start;justify-items:start}
+.pj h3{font-size:1.45rem}.pj dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:15px}.pj dt{color:#55584f}.pj dd{margin:0}
+.pub{background:#fff;padding-block:34px 40px;font-size:15px}.pub .l{display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px;margin-bottom:18px}
+.pub .l img{height:auto}
+@media(max-width:820px){.mz figure,.mz .n{grid-column:span 6}.kdo .g,.pj{grid-template-columns:1fr}.ova{max-width:400px;width:100%;justify-self:center}}
+</style>
+<section class="nz"><div class="w">
+  <h2 style="color:var(--noc)">Třeba jsme se už potkali</h2>
+  <p class="lead">Mobilní učebnou prošlo přes 1 300 žáků ze třiceti škol. V létě jsme s dronem, tablety a zeleným stanem objížděli tábory a obecní akce.</p>
+  <div class="mz">
+    <figure><img src="assets/hry-a-vylety/f1.webp" alt="Ruce drží ovladač dronu s živým obrazem krajiny" loading="lazy"><figcaption>Kraj z dronu, živě na displeji</figcaption></figure>
+    <figure class="n"><img src="assets/hry-a-vylety/f2.webp" alt="Motýl sedí dítěti na prstu" loading="lazy"><figcaption>Někdy přiletí badatel sám</figcaption></figure>
+    <figure><img src="assets/hry-a-vylety/f3.webp" alt="Dvě děti zezadu u stolu s pracovními listy" loading="lazy"><figcaption>Stanoviště na letní akci</figcaption></figure>
+    <figure class="n"><img src="assets/hry-a-vylety/f4.webp" alt="Model srdce v rozšířené realitě na tabletu" loading="lazy"><figcaption>Srdce na školní lavici</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="kdo"><div class="w">
+  <div class="g"><div class="ova"><img src="assets/hry-a-vylety/smovm.webp" width="800" height="239" alt="Sdružení měst a obcí Východní Moravy" loading="lazy"></div>
+  <div><h2>Kdo to všechno vymyslel</h2>
+    <p class="lead">Roboty, dron ani vlastní hry si malá obec sama těžko pořídí. Když se jich spojí několik desítek, jde to. Ve Sdružení měst a obcí Východní Moravy jsme na to navíc měli parťáky ze Slovenska, Trnavské umenovedné centrum.</p>
+    <p style="margin-top:14px"><a href="https://smovm.cz/" target="_blank" rel="noopener"><b>Co dalšího spolu obce chystají</b></a></p></div></div>
+  <div class="pj">
+    <article><h3 style="color:var(--les)">INNOMETHOD</h3><p>Inovativní metody a technologie v oblasti přeshraniční ochrany a zachování biodiverzity. Odtud jsou Karpík, výlety, hry o přírodě a filmy z dronu.</p>
+      <dl><dt>Kód projektu</dt><dd>NFP403201DYU6</dd><dt>Partneři</dt><dd>Trnavské umenovedné centrum, Sdružení měst a obcí Východní Moravy</dd></dl>
+      <a class="btn" href="https://sdruzeni-mest-a-obci-vychodni-moravy.github.io/innomethod/" target="_blank" rel="noopener">Víc o Bílých Karpatech</a></article>
+    <article><h3 style="color:#4e4e81">Mobilní učebna KONEKT‑ED</h3><p>Mobilná učebňa KONEKT‑ED: Edukácia prepájajúca pohraničie. Odtud jsou robot, detektivní zprávy a hry z workshopů. Učitelé tu najdou i metodiky a pracovní listy.</p>
+      <dl><dt>Kód projektu</dt><dd>403401DXX8</dd><dt>Partneři</dt><dd>Trnavské umenovedné centrum, Sdružení měst a obcí Východní Moravy</dd></dl>
+      <a class="btn" href="https://konekt-ed.eu/cs/" target="_blank" rel="noopener">Víc o mobilní učebně</a></article>
+  </div>
+</div></section>
+</main>
+
+<footer class="pub"><div class="w">
+  <div class="l"><a href="https://www.sk-cz.eu" target="_blank" rel="noopener"><img src="assets/hry-a-vylety/interreg.webp" width="900" height="192" style="width:300px" alt="Interreg Slovensko – Česko, spolufinancováno Evropskou unií"></a><img src="assets/hry-a-vylety/smovm.webp" width="800" height="239" style="width:168px" alt="Sdružení měst a obcí Východní Moravy"><img src="assets/hry-a-vylety/tuc.webp" width="300" height="97" style="width:120px" alt="TUC – Trnavské umenovedné centrum"></div>
+  <p>Projekty INNOMETHOD a Mobilní učebna KONEKT‑ED jsou spolufinancovány Evropskou unií z programu Interreg Slovensko – Česko 2021–2027. <a href="https://www.sk-cz.eu" target="_blank" rel="noopener">www.sk-cz.eu</a></p>
+  <p style="margin-top:6px;color:#55584f">Stránka neukládá cookies, v prohlížeči si pamatuje jen váš rekord ve hře. Video se z YouTube načte až po kliknutí.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),posun=(el,o=0)=>{if(parent!==window)parent.postMessage({smovmPosun:Math.max(0,el.getBoundingClientRect().top+scrollY-o)},'*')},mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// odkazy: doplnění základní adresy, vše do nového okna
+document.querySelectorAll('[data-z] a').forEach(a=>a.href=a.closest('[data-z]').dataset.z+a.getAttribute('href'));
+document.querySelectorAll('.cip a,.tr a,.roh a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+document.querySelectorAll('.hero .a a').forEach(a=>a.addEventListener('click',()=>posun($(a.getAttribute('href')))));
+// volitelný odkaz zpět na web obce
+const {obec,web}=document.body.dataset;if(obec&&/^https?:/.test(web)){$('#zpet').hidden=false;const a=$('#zpet a');a.href=web;a.textContent='Zpět na web obce '+obec}
+// kvítí v úvodní ilustraci
+$('#kv').innerHTML=Array.from({length:46},(_,i)=>{const x=(i*97)%800+8,y=672+(i*53)%24,c=['#fed711','#fff','#c58ad6','#fff'][i%4];return `<path d="M${x} ${y}v14" stroke="#8fb685" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${4+i%3}" fill="${c}"/>`}).join('');
+
+// ---- hra: společný obrázek ----
+const OBR={babocka:['babočka','assets/hry-a-vylety/babocka.webp'],jason:['jasoň','assets/hry-a-vylety/jason.webp'],jablka:['jablka','assets/hry-a-vylety/jablka.webp'],kmen:['starý kmen','assets/hry-a-vylety/kmen.webp'],kvety:['luční kvítí','assets/hry-a-vylety/kvety.webp'],skala:['skála','assets/hry-a-vylety/skala.webp'],leknin:['leknín','assets/hry-a-vylety/leknin.webp'],rohac:['roháč','assets/hry-a-vylety/rohac.webp'],tesarik:['tesařík','assets/hry-a-vylety/tesarik.webp']};
+const CHV=['Trefa!','Máte oko jako káně.','Správně!','To byla rychlost.','Přesně ten!'],NE=['Ten je jen na jedné kartě.','Těsně vedle, zkuste jiný.','Kdepak, dívejte se dál.'];
+const DES=n=>n.toFixed(1).replace('.',','),karty=[...document.querySelectorAll('.kar')];
+let kolo,start,tik,spol,chyb,stop;
+const rozdej=()=>{const s=mix(Object.keys(OBR)).slice(0,7);spol=s[0];chyb=0;stop=false;$('#kolo').textContent=kolo;
+  karty.forEach((k,n)=>{const v=mix([spol,...s.slice(1+3*n,4+3*n)]),a0=Math.random()*90,r=mix([40,36,33,38]);
+    k.innerHTML=v.map((x,i)=>{const u=(a0+90*i)*Math.PI/180;return `<button data-x="${x}" aria-label="${OBR[x][0]}" style="width:${r[i]}%;left:${50+26.5*Math.cos(u)}%;top:${50+26.5*Math.sin(u)}%;rotate:${Math.random()*60-30|0}deg"><img src="${OBR[x][1]}" alt=""></button>`}).join('')})};
+const novaHra=()=>{clearInterval(tik);kolo=1;start=0;$('#cas').textContent='0,0';$('#kon').hidden=true;karty.forEach(k=>k.hidden=false);$('#hmsg').textContent='Čas se rozběhne prvním klepnutím.';rozdej()};
+const konec=()=>{clearInterval(tik);const t=(performance.now()-start)/1000;$('#cas').textContent=DES(t);let rek;try{rek=+localStorage.smovmRekord||0;if(!rek||t<rek)localStorage.smovmRekord=t}catch{}
+  $('#kont').textContent='Hotovo za '+DES(t)+' s';$('#konp').textContent=rek&&t<rek?'To je váš nový rekord.':rek?'Váš rekord je '+DES(rek)+' s. Půjčte teď telefon dětem.':'Zkusíte to ještě rychleji?';
+  if(matchMedia('(max-width:820px)').matches)karty.forEach(k=>k.hidden=true);$('#kon').hidden=false;$('#hmsg').textContent=''};
+$('#kk').onclick=e=>{const b=e.target.closest('[data-x]');if(!b||stop)return;
+  if(!start){start=performance.now();tik=setInterval(()=>$('#cas').textContent=DES((performance.now()-start)/1000),100)}
+  if(b.dataset.x===spol){stop=true;document.querySelectorAll(`.kar [data-x=${spol}]`).forEach(x=>x.className='ok');$('#hmsg').textContent=CHV[Math.random()*CHV.length|0]+' Společný byl obrázek: '+OBR[spol][0]+'.';
+    if(kolo===6)setTimeout(konec,500);else{kolo++;setTimeout(rozdej,750)}}
+  else{b.className='';void b.offsetWidth;b.className='ne';$('#hmsg').textContent=NE[chyb++%3];if(chyb===3)document.querySelectorAll(`.kar [data-x=${spol}]`).forEach(x=>x.className='tip')}};
+$('#znovu').onclick=novaHra;novaHra();
+
+// ---- Karpíkův hlas ----
+{let au;const b=$('#hlas');b.onclick=()=>{au||=Object.assign(new Audio('assets/dobrodruzstvi/audio/karpik-ahoj-cs.mp3'),{onended:()=>b.textContent='Poslechnout Karpíka'});if(au.paused){au.currentTime=0;au.play().then(()=>b.textContent='Zastavit').catch(()=>{})}else{au.pause();b.textContent='Poslechnout Karpíka'}}}
+
+// ---- videa ----
+const VID=[['5tCai9jSubg','Horní louky u Suché Lozy','assets/hry-a-vylety/v_horni.webp'],['gweV5NMRDjg','Velká Javořina','assets/hry-a-vylety/v_javorina.webp'],['v4UGE7XHWc8','Rozhledna Královec','assets/hry-a-vylety/v_kralovec.webp'],['7P-lr599DbQ','Čertoryje','assets/hry-a-vylety/v_certoryje.webp'],['f96YLyn07xE','Žítková','assets/hry-a-vylety/v_zitkova.webp'],['1ol9ESI-OHg','Bojkovice','assets/hry-a-vylety/v_bojkovice.webp'],['Lyj_4xCvjSg','Travičná','assets/hry-a-vylety/v_travicna.webp'],
+['eOtZvfa_Mxk','Javorník'],['HY4bAEcm21A','Komňa'],['5bbO4qTP2XA','Starý Hrozenkov'],['uRKhxL3q4Nw','Strání, Nové louky'],['jga_B-ZvotA','Vyškovec'],['Rr-uH9qKltU','Údolí od Vyškovce'],['vWWnIHiIuT8','Zahrady pod Hájem'],['w5Ge_QZ5YPU','Z Hostětína do Pitína'],['KV4W4fvLUgs','Z Radějova ke Karlově oskeruši'],['cHcdF58QTWg','Ze Strání na Javořinu'],['PWx_raOx8Do','Z Královce na Ploščiny'],['KXQOoghRu64','Ploščiny'],['-pK1cC5kepU','Lopenické sedlo'],['feoRbSe0IMA','Bílé potoky'],['lyD_MiXo88w','Dolnoněmčanské louky'],['RhUerTlVCbA','Jazevčí'],['4BKC5Q6CYAQ','Jalovcová stráň'],['6BVpN_8ju14','Mechnáčky'],['SX6WakOJGEo','Vápenky'],['fvoVvFxPXbk','Dobšena'],['NkYry6-QqWw','Lom Rasová']];
+let ted=VID[0],mimo=location.protocol==='file:';
+const pl=$('#pl'),yt=v=>'https://www.youtube.com/watch?v='+v[0];
+const ukaz=(v,hraj)=>{ted=v;$('#vn').textContent=v[1];$('#vy').href=yt(v);document.querySelectorAll('#nah button,#mis button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v[0]));
+  const ob=v[2]?`<img src="${v[2]}" alt="">`:'';
+  pl.innerHTML=!hraj?ob+`<button aria-label="Přehrát film ${v[1]}"><i><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="#2e2d52"/></svg></i></button>`
+   :mimo?ob+`<div class="mimo"><h3>${v[1]}</h3><a class="btn" href="${yt(v)}" target="_blank" rel="noopener">Pustit na YouTube</a></div>`
+   :`<iframe src="https://www.youtube-nocookie.com/embed/${v[0]}?autoplay=1&rel=0&hl=cs" title="${v[1]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`};
+addEventListener('securitypolicyviolation',e=>{if(/youtube/.test(e.blockedURI)&&!mimo){mimo=true;ukaz(ted,true)}});
+$('#nah').innerHTML=VID.slice(1,7).map(v=>`<button data-v="${v[0]}"><img src="${v[2]}" alt="" loading="lazy"><span>${v[1]}</span></button>`).join('');
+$('#mis').innerHTML=[VID[0],...VID.slice(7)].map(v=>`<button data-v="${v[0]}">${v[1]}</button>`).join('');
+pl.onclick=e=>{if(e.target.closest('button'))ukaz(ted,true)};
+$('#zvysky').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;ukaz(VID.find(v=>v[0]===b.dataset.v),true);const r=pl.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)pl.scrollIntoView({block:'center'});if(innerWidth<821||b.closest("#mis"))posun(pl,90)});
+ukaz(ted);
+
+// ---- detektiv: zprávy z hry AI detektiv (KONEKT‑ED) ----
+const ZPR=[
+ {A:'V Japonsku existuje tradice, při které sumo zápasníci rozplakávají mimina pro jejich zdraví a štěstí.',B:'Japonské nemocnice začaly testovat novou metodu vyšetření miminek pomocí reakce na hlas sumo zápasníků.',p:'A',f:'Festival Naki Sumo se slaví už přes 400 let. Hlasitý pláč má dětem přinést zdraví a štěstí.',l:'Zpráva, která zní vědecky, ještě nemusí být pravdivá.'},
+ {A:'Antarktická výzkumná stanice testuje doručování zásilek pomocí autonomních robotických tučňáků.',B:'Na některých odlehlých místech světa skutečně existují pošty v blízkosti kolonií tučňáků.',p:'B',f:'V Antarktidě stojí pošta Port Lockroy, kolem které žije kolonie tučňáků oslích. Turisté odtud posílají pohledy do celého světa.',l:'Slova jako „autonomní“ nebo „robotický“ zní moderně. Ptejte se, jestli dávají smysl.'},
+ {A:'Malé americké město skutečně zvolilo psa jako čestného starostu.',B:'Nová AI aplikace umožnila domácím mazlíčkům hlasovat v komunálních volbách.',p:'A',f:'V kalifornském Idyllwildu takhle „vládl“ zlatý retrívr Max. Je to zábavná tradice spojená se sbírkou na dobrou věc.',l:'Čtěte každé slovo. Čestný starosta je něco jiného než starosta.'},
+ {A:'Nový evropský sport Cheese Racing se letos poprvé objeví i na olympiádě mládeže.',B:'Stovky lidí se v Anglii každoročně vrhají z prudkého kopce za kutálejícím se sýrem.',p:'B',f:'Závod se koná na kopci Cooper’s Hill v hrabství Gloucestershire. Kdo doběhne první, odnese si sýr domů.',l:'Slova „nový“ a „poprvé“ dělají ze zprávy senzaci. Ve vymyšlených zprávách bývají často.'}];
+let z=0,body=0;
+const zprava=()=>{const c=ZPR[z];$('#nov').innerHTML=['A','B'].map(x=>`<button data-k="${x}"><small>Zpráva ${x}</small>${c[x]}</button>`).join('');$('#ver').innerHTML=`<p>Případ ${z+1} ze ${ZPR.length}. Klepněte na zprávu, které věříte.</p>`};
+$('#nov').onclick=e=>{const b=e.target.closest('[data-k]');if(!b||b.disabled)return;const c=ZPR[z],ok=b.dataset.k===c.p;body+=ok;
+  document.querySelectorAll('#nov button').forEach(x=>{x.disabled=true;x.className=x.dataset.k===c.p?'pr':'vy';x.firstChild.textContent=x.dataset.k===c.p?'Pravda':'Vymyšlené'});
+  const posl=z===ZPR.length-1;
+  $('#ver').innerHTML=`<b class="p">${ok?'Máte čich.':'Nachytali jsme vás.'}</b><p>${c.f}</p><p>${c.l}</p>${posl?`<p><strong>Odhalili jste ${body} ze ${ZPR.length}.</strong> V celé hře čeká na nástěnce dalších šestnáct případů.</p>`:''}<div>${posl?'<a class="btn" href="https://konekt-ed.eu/hry/ai-detektiv.html" target="_blank" rel="noopener">Otevřít celou hru</a><button class="btn b" data-d>Znovu od začátku</button>':'<button class="btn" data-d>Další případ</button>'}</div>`};
+$('#ver').onclick=e=>{if(!e.target.closest('[data-d]'))return;if(++z===ZPR.length)z=body=0;zprava();$('#nov button').focus({preventScroll:true})};
+zprava();
+
+// vložení přes iframe: stránka hlásí svou výšku nadřazenému webu
+if(parent!==window)new ResizeObserver(()=>parent.postMessage({smovmVyska:document.body.offsetHeight},'*')).observe(document.body);
+}
+</script>
+</body>
+</html>
